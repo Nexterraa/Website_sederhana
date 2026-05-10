@@ -1,0 +1,233 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+    font-family: 'Poppins', sans-serif;
+}
+
+.container {
+    max-width: 80%;
+    margin-inline: auto;
+}
+
+.navigation .box-navigation {
+    display: flex;
+    justify-content: space-between;
+    padding: 15px 0;
+    align-items: center;
+}
+
+.navigation .box-navigation .logo {
+    color: #ff0000;
+    font-size: 20px;
+}
+
+.navigation .box-navigation .menu-navigation ul {
+    display: flex;
+}
+
+.navigation .box-navigation .menu-navigation ul li {
+    list-style-type: none;
+    margin-right: 40px;
+}
+
+.navigation .box-navigation .menu-navigation ul li a {
+    text-decoration: none;
+    color: #333;
+    /* Warna default teks menu */
+    transition: 0.3s ease-in-out;
+}
+
+.navigation .box-navigation .menu-navigation ul li a:hover {
+    color: #ff0000;
+}
+
+.navigation .box-navigation .menu-bar {
+    display: none;
+}
+
+.navigation .box-navigation .menu-bar i {
+    font-size: 28px;
+    cursor: pointer;
+}
+
+.header {
+    width: 100%;
+    min-height: 80vh;
+    /* Menggunakan min-height agar fleksibel */
+    display: flex;
+    align-items: center;
+}
+
+.header .box-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-top: 20px;
+}
+
+.header .box-header .box:nth-child(1) h1 {
+    font-size: 40px;
+    color: rgba(0, 0, 0, 0.8);
+    margin-bottom: 20px;
+    padding-right: 100px;
+    /* Padding Desktop */
+}
+
+.header .box-header .box:nth-child(1) p {
+    line-height: 2;
+    margin-bottom: 20px;
+    padding-right: 170px;
+    /* Padding Desktop */
+}
+
+.header .box-header .box:nth-child(1) button {
+    padding: 10px 60px;
+    background-color: #ff0000;
+    color: white;
+    border: none;
+    cursor: pointer;
+    border-radius: 5px;
+    transition: all 0.3s ease-in-out;
+}
+
+.header .box-header .box:nth-child(1) button:hover {
+    background-color: #c70202;
+}
+
+.header .box-header .box:nth-child(2) img {
+    width: 2500px;
+    max-width: 100%;
+    /* Agar gambar tidak overflow di layar kecil */
+    display: block;
+    height: auto;
+    border-radius: 20px;
+}
+
+/* ============================================================
+   PERBAIKAN UNTUK RESPONSIVE (TABLET & HP)
+   ============================================================ */
+
+/* Tablet (Layar di bawah 990px) */
+@media screen and (max-width: 890px) {
+    .container {
+        max-width: 90%;
+    }
+
+    .navigation .box-navigation {
+        position: relative;
+    }
+
+    .navigation .box-navigation .menu-navigation {
+        position: absolute;
+        top: 50px;
+        right: 0;
+        background-color: whitesmoke;
+        width: 200px;
+        border-radius: 10px;
+        padding: 20px 0;
+        opacity: 0;
+        visibility: hidden;
+        transition: all 0.3s ease-in-out;
+        z-index: 99;
+    }
+
+    .navigation .box-navigation .menu-navigation.menu-active {
+        opacity: 1;
+        visibility: visible;
+        top: 65px;
+        /* Menurun sedikit untuk efek transisi */
+    }
+
+    .navigation .box-navigation .menu-navigation ul {
+        flex-direction: column;
+        text-align: center;
+    }
+
+    .navigation .box-navigation .menu-navigation ul li {
+        margin-right: 0;
+        padding-bottom: 15px;
+        margin-bottom: 15px;
+        border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    }
+
+    .navigation .box-navigation .menu-navigation ul li:last-child {
+        padding-bottom: 0;
+        margin-bottom: 0;
+        border-bottom: none;
+    }
+
+    .navigation .box-navigation .menu-bar {
+        display: block;
+        /* Munculkan ikon hamburger */
+    }
+
+    .header .box-header {
+        flex-direction: column-reverse;
+        /* Ubah posisi jadi atas-bawah */
+        text-align: center;
+        padding-top: 0px;
+        padding: 0 40px;
+        /* Tambahkan padding horizontal untuk tablet */
+    }
+
+    .header .box-header .box:nth-child(1) h1 {
+        padding-right: 0;
+        /* Hapus padding agar teks rata tengah */
+        padding-top: 20px;
+        font-size: 32px;
+        text-align: justify;
+    }
+
+    .header .box-header .box:nth-child(1) p {
+        padding-right: 0;
+        /* Hapus padding agar teks rata tengah */
+        text-align: justify;
+    }
+
+    .header .box-header .box:nth-child(2) img {
+        width: 100%;
+        max-width: 100%;
+        margin-top: 50px;
+        border-top-left-radius: 100px;
+        border-top-right-radius: 100px;
+    }
+
+    .header .box-header .box:nth-child(2) img:hover {
+        transform: scale(1.05);
+        transition: 0.3s ease-in;
+    }
+}
+
+/* HP (Layar di bawah 480px) */
+@media screen and (max-width: 480px) {
+    .header .box-header {
+        flex-direction: column-reverse;
+        text-align: justify;
+        padding-top: 5px;
+    }
+
+    .header .box-header .box:nth-child(1) h1 {
+        font-size: 26px;
+        padding-top: 20px;
+    }
+
+    .header .box-header .box:nth-child(1) button {
+        width: 100%;
+        /* Tombol lebar penuh di HP */
+        padding: 12px 0;
+    }
+
+    .header .box-header .box:nth-child(2) img {
+        max-width: 100%;
+        /* Gambar menyesuaikan lebar layar HP */
+        border-top-left-radius: 50px;
+        border-top-right-radius: 50px;
+    }
+
+    .header .box-header .box:nth-child(2) img:hover {
+        transform: scale(1.05);
+        transition: 0.3s ease-in;
+    }
+}
